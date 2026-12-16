@@ -61,3 +61,17 @@ CREATE TABLE
             )
         )
     );
+
+CREATE TABLE
+    paiements (
+        id INT PRIMARY KEY AUTO_INCREMENT,
+        reservation_id INT NOT NULL,
+        date_paiement DATE NOT NULL,
+        montant_centimes INT NOT NULL,
+        mode VARCHAR(100) NOT NULL,
+        FOREIGN KEY (reservation_id) REFERENCES reservations (id) ON DELETE CASCADE,
+        CHECK (montant_centimes > 0),
+        CHECK (mode IN ('especes', 'carte', 'virement'))
+    );
+
+    
