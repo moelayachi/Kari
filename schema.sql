@@ -86,3 +86,4 @@ CREATE TABLE
         FOREIGN KEY (vehicule_id) REFERENCES vehicules (id) ON DELETE RESTRICT,
         CHECK (cout_centimes >= 0)
     );
+    
