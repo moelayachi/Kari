@@ -11,6 +11,8 @@ CREATE TABLE
         email VARCHAR(150),
         ville VARCHAR(100),
         date_permis DATE,
+        source VARCHAR(100),
+        remarque TEXT,
         CHECK (telephone REGEXP '^06[0-9]{8}$')
     );
 
@@ -59,3 +61,29 @@ CREATE TABLE
             )
         )
     );
+
+CREATE TABLE
+    paiements (
+        id INT PRIMARY KEY AUTO_INCREMENT,
+        reservation_id INT NOT NULL,
+        date_paiement DATE NOT NULL,
+        montant_centimes INT NOT NULL,
+        mode VARCHAR(100) NOT NULL,
+        FOREIGN KEY (reservation_id) REFERENCES reservations (id) ON DELETE CASCADE,
+        CHECK (montant_centimes > 0),
+        CHECK (mode IN ('especes', 'carte', 'virement'))
+    );
+
+CREATE TABLE
+    entretiens (
+        id INT PRIMARY KEY AUTO_INCREMENT,
+        vehicule_id INT NOT NULL,
+        type VARCHAR(100) NOT NULL,
+        date_prevue DATE NOT NULL,
+        date_realisee DATE,
+        cout_centimes INT NOT NULL,
+        detail VARCHAR(150),
+        FOREIGN KEY (vehicule_id) REFERENCES vehicules (id) ON DELETE RESTRICT,
+        CHECK (cout_centimes >= 0)
+    );
+    
