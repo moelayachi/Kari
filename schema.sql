@@ -74,4 +74,15 @@ CREATE TABLE
         CHECK (mode IN ('especes', 'carte', 'virement'))
     );
 
-    
+CREATE TABLE
+    entretiens (
+        id INT PRIMARY KEY AUTO_INCREMENT,
+        vehicule_id INT NOT NULL,
+        type VARCHAR(100) NOT NULL,
+        date_prevue DATE NOT NULL,
+        date_realisee DATE,
+        cout_centimes INT NOT NULL,
+        detail VARCHAR(150),
+        FOREIGN KEY (vehicule_id) REFERENCES vehicules (id) ON DELETE RESTRICT,
+        CHECK (cout_centimes >= 0)
+    );
