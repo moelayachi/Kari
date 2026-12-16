@@ -11,6 +11,8 @@ CREATE TABLE
         email VARCHAR(150),
         ville VARCHAR(100),
         date_permis DATE,
+        source VARCHAR(100),
+        remarque TEXT,
         CHECK (telephone REGEXP '^06[0-9]{8}$')
     );
 
